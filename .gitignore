@@ -1,0 +1,8 @@
+data/
+demo/
+demo__/
+output/
+pretrain/
+test_demo/
+*.pyc
+*/__pycache__/

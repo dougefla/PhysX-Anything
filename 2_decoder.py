@@ -1,9 +1,10 @@
 import os
-# os.environ['ATTN_BACKEND'] = 'xformers'   # Can be 'flash-attn' or 'xformers', default is 'flash-attn'
+os.environ['ATTN_BACKEND'] = 'xformers'   # Can be 'flash-attn' or 'xformers', default is 'flash-attn'
 os.environ['SPCONV_ALGO'] = 'native'        # Can be 'native' or 'auto', default is 'auto'.
                                             # 'auto' is faster but will do benchmarking at the beginning.
                                             # Recommended to set to 'native' if run only once.
 
+import argparse
 import imageio
 from PIL import Image
 from trellis.pipelines import TrellisImageTo3DPipeline
@@ -12,12 +13,19 @@ import ipdb
 import numpy as np
 import torch
 import trimesh
+
+parser = argparse.ArgumentParser()
+parser.add_argument("--demo_path", type=str, default='./demo', help='Input image directory')
+parser.add_argument("--vlm_output_path", type=str, default='./test_demo', help='VLM output directory (from step 1)')
+parser.add_argument("--ckpt", type=str, default='./pretrain/decoder', help='Decoder checkpoint path')
+args = parser.parse_args()
+
 # Load a pipeline from a model folder or a Hugging Face model hub.
-pipeline = TrellisImageTo3DPipeline.from_pretrained("./pretrain/decoder")
+pipeline = TrellisImageTo3DPipeline.from_pretrained(args.ckpt)
 pipeline.cuda()
 
-basepath='./demo'
-filepath='./test_demo'
+basepath=args.demo_path
+filepath=args.vlm_output_path
 namelist=os.listdir(basepath)
 
 

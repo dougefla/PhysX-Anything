@@ -129,13 +129,15 @@ def generate_save(model,messages,save_dir,save_name='test',save=True):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
-    parser.add_argument("--demo_path", type=str, default='./demo')
+    parser.add_argument("--demo_path", type=str, default='./demo', help='Input image directory')
+    parser.add_argument("--output_path", type=str, default='./test_demo', help='Output directory for VLM results')
     parser.add_argument("--save_part_ply", type=bool, default=True)
     parser.add_argument("--remove_bg", type=bool, default=False)
     parser.add_argument("--ckpt", type=str, default='./pretrain/vlm')
     args = parser.parse_args()
 
     basepath=args.demo_path
+    output_basepath=args.output_path
     namelist=os.listdir(basepath)
     
 
@@ -143,7 +145,7 @@ if __name__ == '__main__':
     model = Qwen2_5_VLForConditionalGeneration.from_pretrained(
                 args.ckpt,
                 torch_dtype=torch.bfloat16,
-                attn_implementation="flash_attention_2",
+                attn_implementation="sdpa",
                 device_map="auto",
             )
     min_pixels = 65536
@@ -159,7 +161,7 @@ if __name__ == '__main__':
 
 
 
-        save_dir=os.path.join('test_demo',name[:-4])
+        save_dir=os.path.join(output_basepath,name[:-4])
         os.makedirs(os.path.join(save_dir), exist_ok=True)
 
         image_path = os.path.join(basepath,name)

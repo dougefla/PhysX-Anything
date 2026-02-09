@@ -1,8 +1,15 @@
 import os, math, time
+import argparse
 import numpy as np
 import imageio
 import pybullet as p
 import pybullet_data
+
+parser = argparse.ArgumentParser()
+parser.add_argument("--basepath", type=str, default='./test_demo', help='Input directory containing URDF files')
+parser.add_argument("--savepath", type=str, default='./evaluation_video_physxanything', help='Output directory for rendered videos')
+args = parser.parse_args()
+
 def place_above_ground(body_id: int, margin: float = 0.01):
 
     n_j = p.getNumJoints(body_id)
@@ -22,9 +29,9 @@ def place_above_ground(body_id: int, margin: float = 0.01):
     new_pos = (base_pos[0], base_pos[1], base_pos[2] + dz)
     p.resetBasePositionAndOrientation(body_id, new_pos, base_orn)
 
-evalpath='./test_demo'
+evalpath=args.basepath
 namelist=os.listdir(evalpath)
-savepath='./evaluation_video_physxanything'
+savepath=args.savepath
 os.makedirs(os.path.join(savepath), exist_ok=True)
 
 for name in namelist:
