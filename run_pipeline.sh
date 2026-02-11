@@ -7,7 +7,7 @@ set -e
 # Configuration - Modify these paths as needed
 # ============================================
 
-DATA_NAME="output_birefnet_final"
+DATA_NAME="single"
 INPUT_PATH="./data/$DATA_NAME"                              # Input images directory
 OUTPUT_PATH="./output/$DATA_NAME"                        # Output directory for all intermediate results
 VIDEO_PATH="./evaluation_video_physxanything"   # Output directory for rendered videos
@@ -30,13 +30,13 @@ DEFORMABLE=0
 # Pipeline Execution
 # ============================================
 
-# echo "Starting Step 1: VLM Demo..."
-# python 1_vlm_demo.py \
-#     --demo_path "$INPUT_PATH" \
-#     --output_path "$OUTPUT_PATH" \
-#     --save_part_ply "$SAVE_PART_PLY" \
-#     --remove_bg "$REMOVE_BG" \
-#     --ckpt "$VLM_CKPT"
+echo "Starting Step 1: VLM Demo..."
+python 1_vlm_demo.py \
+    --demo_path "$INPUT_PATH" \
+    --output_path "$OUTPUT_PATH" \
+    --save_part_ply "$SAVE_PART_PLY" \
+    --remove_bg "$REMOVE_BG" \
+    --ckpt "$VLM_CKPT"
 
 echo "Starting Step 2: Decoder..."
 python 2_decoder.py \

@@ -1,0 +1,37 @@
+================================================
+Starting Profiled Pipeline Execution
+================================================
+
+GPU Information:
+0, NVIDIA L20X, 143771 MiB, 143167 MiB
+
+Starting Step 1: VLM Demo (Profiled)...
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:03,  1.08s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:02<00:02,  1.05s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:02<00:00,  1.07it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:03<00:00,  1.46it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:03<00:00,  1.25it/s]
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.50, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+/mnt/workspace/fulian/miniforge3/envs/physx-anything/lib/python3.10/site-packages/transformers/generation/configuration_utils.py:628: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+3
+3
+3
+
+============================================================
+PROFILING SUMMARY
+============================================================
+
+1_vlm_demo:
+  Duration: 56.91s
+  GPU Memory:
+    gpu_0_peak_allocated_mb: 16292.06 MB
+    gpu_0_peak_reserved_mb: 16712.00 MB
+  CPU Memory: 2508.86 MB
+  Substeps:
+    model_loading: 6.45s
+    image_0_image_0000_nobg.png_processing: 1.14s
+    image_0_image_0000_nobg.png_basic_inference: 8.33s
+    image_0_image_0000_nobg.png_part_0_inference: 19.42s
+    image_0_image_0000_nobg.png_part_1_inference: 19.90s
+    image_0_image_0000_nobg.png_part_2_inference: 1.62s
+
+============================================================
+
+Starting Step 2: Decoder (Profiled)...

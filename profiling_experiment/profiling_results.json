@@ -1,0 +1,72 @@
+{
+  "1_vlm_demo": {
+    "start_time": 1770792312.1285844,
+    "substeps": {
+      "model_loading": {
+        "duration_seconds": 6.454372406005859,
+        "gpu_memory_before": {
+          "gpu_0_allocated_mb": 0.0
+        },
+        "gpu_memory_after": {
+          "gpu_0_allocated_mb": 15816.08740234375
+        }
+      },
+      "image_0_image_0000_nobg.png_processing": {
+        "duration_seconds": 1.1357016563415527,
+        "gpu_memory_before": {
+          "gpu_0_allocated_mb": 15816.08740234375
+        },
+        "gpu_memory_after": {
+          "gpu_0_allocated_mb": 15816.08740234375
+        }
+      },
+      "image_0_image_0000_nobg.png_basic_inference": {
+        "duration_seconds": 8.333425283432007,
+        "gpu_memory_before": {
+          "gpu_0_allocated_mb": 15816.08740234375
+        },
+        "gpu_memory_after": {
+          "gpu_0_allocated_mb": 15848.087890625
+        }
+      },
+      "image_0_image_0000_nobg.png_part_0_inference": {
+        "duration_seconds": 19.42436718940735,
+        "gpu_memory_before": {
+          "gpu_0_allocated_mb": 15848.087890625
+        },
+        "gpu_memory_after": {
+          "gpu_0_allocated_mb": 15848.087890625
+        }
+      },
+      "image_0_image_0000_nobg.png_part_1_inference": {
+        "duration_seconds": 19.90323281288147,
+        "gpu_memory_before": {
+          "gpu_0_allocated_mb": 15848.087890625
+        },
+        "gpu_memory_after": {
+          "gpu_0_allocated_mb": 15848.087890625
+        }
+      },
+      "image_0_image_0000_nobg.png_part_2_inference": {
+        "duration_seconds": 1.6204612255096436,
+        "gpu_memory_before": {
+          "gpu_0_allocated_mb": 15848.087890625
+        },
+        "gpu_memory_after": {
+          "gpu_0_allocated_mb": 15848.087890625
+        }
+      }
+    },
+    "gpu_memory": {
+      "gpu_0_initial_allocated_mb": 0.0,
+      "gpu_0_initial_reserved_mb": 0.0,
+      "gpu_0_final_allocated_mb": 15848.087890625,
+      "gpu_0_final_reserved_mb": 16712.0,
+      "gpu_0_peak_allocated_mb": 16292.06298828125,
+      "gpu_0_peak_reserved_mb": 16712.0
+    },
+    "end_time": 1770792369.034814,
+    "duration_seconds": 56.9062294960022,
+    "cpu_memory_mb": 2508.85546875
+  }
+}

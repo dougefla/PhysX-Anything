@@ -145,7 +145,7 @@ if __name__ == '__main__':
     model = Qwen2_5_VLForConditionalGeneration.from_pretrained(
                 args.ckpt,
                 torch_dtype=torch.bfloat16,
-                attn_implementation="sdpa",
+                attn_implementation="flash_attention_2",
                 device_map="auto",
             )
     min_pixels = 65536
