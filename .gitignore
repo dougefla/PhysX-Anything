@@ -5,4 +5,4 @@ output/
 pretrain/
 test_demo/
 *.pyc
-*/__pycache__/
+__pycache__/
